@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License, Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Scenarios of the MCP conformance suite (2026-07-28) that this server is known to fail.
+# Used by the CI job and by: npx --yes @modelcontextprotocol/conformance@alpha server --url ... --requirements 2026-07-28 --expected-failures beanwire-example-server-conformance/expected-failures.yml
+#
+# A scenario that fails and is listed here is fine. A scenario that fails and is NOT listed is a regression (exit 1).
+# A listed scenario that starts to pass makes the run fail too, so the entry gets removed.
+#
+# Empty since 2026-11-09: the nine tasks-* scenarios pass on Payara when the server runs with MCP_TASKS_ENABLED=true (the conformance
+# runs of scripts/it.sh and of CI switch it on). Without it they fail, because the Tasks extension is off by default.
+server: []

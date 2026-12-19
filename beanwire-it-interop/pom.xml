@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Copyright (c) 2026 Contributors to the Eclipse Foundation
+
+    This program and the accompanying materials are made available under the
+    terms of the Apache License, Version 2.0 which is available at
+    https://www.apache.org/licenses/LICENSE-2.0.
+
+    SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.eclipse.beanwire</groupId>
+        <artifactId>beanwire-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>beanwire-it-interop</artifactId>
+    <packaging>war</packaging>
+    <name>BeanWire interoperability tests with the MCP Java SDK</name>
+    <description>
+        Opt-in, not part of the default build (activate with -Pinterop). Checks the BeanWire client against a server built with the official
+        MCP Java SDK, and the SDK client against the BeanWire example server, both on Payara Micro in Testcontainers. The WAR this module
+        packages is that SDK server; it is a test fixture and is never published. Skipped when Docker is not available.
+    </description>
+
+    <properties>
+        <!-- Pinned on purpose: a new SDK release is tried by changing this value, not picked up silently. -->
+        <mcp-java-sdk.version>2.2.0</mcp-java-sdk.version>
+    </properties>
+
+    <dependencies>
+        <!-- Declared only so the reactor builds the example WAR first; its classes are not needed here. -->
+        <dependency>
+            <groupId>org.eclipse.beanwire</groupId>
+            <artifactId>beanwire-example-server</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- The SDK server (packaged into this module's WAR) and the SDK client (used by the tests). Pulls in Jackson 3, a JSON schema validator and Reactor. -->
+        <dependency>
+            <groupId>io.modelcontextprotocol.sdk</groupId>
+            <artifactId>mcp</artifactId>
+            <version>${mcp-java-sdk.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-web-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.beanwire</groupId>
+            <artifactId>beanwire-mcp-client</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.parsson</groupId>
+            <artifactId>parsson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>mcp-interop-sdk-server</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <mcp.war>${project.basedir}/../beanwire-example-server/target/mcp-example.war</mcp.war>
+                        <mcp.interop.war>${project.build.directory}/mcp-interop-sdk-server.war</mcp.interop.war>
+                        <payara.image>${payara.image}</payara.image>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

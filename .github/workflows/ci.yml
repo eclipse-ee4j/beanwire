@@ -58,10 +58,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: unit
     timeout-minutes: 45
+    continue-on-error: ${{ matrix.server == 'tomee' }}
     strategy:
       fail-fast: false
       matrix:
-        server: [payara, wildfly, liberty]
+        server: [payara, wildfly, liberty, tomee]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5

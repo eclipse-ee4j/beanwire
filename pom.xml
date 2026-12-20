@@ -94,7 +94,7 @@
         <artemis.version>2.52.0</artemis.version>
         <jakarta.jms.version>3.1.0</jakarta.jms.version>
 
-        <!-- Integration tests: which server to run against (payara, wildfly or liberty) and, optionally, which image. Empty image = the default for that server. Pin tags you have verified, e.g. -Dmcp.image=payara/micro:<tag>. -->
+        <!-- Integration tests: which server to run against (payara, wildfly, liberty or tomee) and, optionally, which image. Empty image = the default for that server. Pin tags you have verified, e.g. -Dmcp.image=payara/micro:<tag>. -->
         <mcp.server>payara</mcp.server>
         <mcp.image></mcp.image>
         <payara.image></payara.image>

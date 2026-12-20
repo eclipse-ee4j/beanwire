@@ -26,6 +26,7 @@ Thank you for helping. This file holds the rules that keep the 1.x API stable. B
 - Open an issue for anything beyond a small fix, so the idea can be checked against the non-goals (README "Non-goals") and the backlog (`docs/design/backlog-post-1.0.md`).
 - Build with Maven 3.9 or newer and JDK 25 (the bytecode is Java 21). Always use `mvn clean verify`: stale classes in `target/` end up in a WAR and break the deployment.
 - `scripts/it.sh` runs the server integration tests on Payara, WildFly and Open Liberty and `scripts/it-client.sh` the client integration tests; both need Docker. `scripts/release-check.sh` builds sources and Javadoc jars the way a release does; a Javadoc error fails it.
+- Run `scripts/it.sh --servers tomee` to include TomEE 11 in a separate run. Its [known limits](beanwire-mcp-server/README.md#supported-servers) make this CI job informational. The default server list stays the same.
 - `mvn -Pinterop verify -pl beanwire-it-interop` runs the opt-in interoperability tests with the official MCP Java SDK (Docker). Run them for any change to the wire protocol or to the client. What they cover, why the SDK version is pinned and how to bump it: [docs/design/interop-mcp-java-sdk.md](docs/design/interop-mcp-java-sdk.md).
 
 ## The API rules

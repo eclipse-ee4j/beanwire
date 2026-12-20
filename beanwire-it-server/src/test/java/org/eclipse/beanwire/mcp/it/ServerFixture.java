@@ -22,7 +22,7 @@ import java.time.Instant;
 import java.util.Map;
 
 /**
- * Starts the example WAR in a container of the application server chosen with {@code -Dmcp.server=payara|wildfly|liberty} (default
+ * Starts the example WAR in a container of the application server chosen with {@code -Dmcp.server=payara|wildfly|liberty|tomee} (default
  * payara). {@code -Dmcp.image=...} overrides the image; for Payara the older {@code -Dpayara.image} still works.
  */
 final class ServerFixture {
@@ -32,7 +32,9 @@ final class ServerFixture {
 
         PAYARA("payara/micro:latest", 8080, "/opt/payara/deployments/ROOT.war"),
         WILDFLY("quay.io/wildfly/wildfly:latest-jdk21", 8080, "/opt/jboss/wildfly/standalone/deployments/ROOT.war"),
-        LIBERTY("icr.io/appcafe/open-liberty:full-java21-openj9-ubi-minimal", 9080, "/opt/ol/wlp/usr/servers/defaultServer/apps/ROOT.war");
+        LIBERTY("icr.io/appcafe/open-liberty:full-java21-openj9-ubi-minimal", 9080, "/opt/ol/wlp/usr/servers/defaultServer/apps/ROOT.war"),
+        // experimental: streaming and the metadata document fail until CXF-9291 and CXF-9292 are fixed in TomEE's CXF (see README)
+        TOMEE("tomee:11.0.0-M2-jre21-plus", 8080, "/usr/local/tomee/webapps/ROOT.war");
 
         private final String defaultImage;
         private final int    httpPort;
@@ -49,12 +51,15 @@ final class ServerFixture {
 
     private static final Server SERVER = selected();
 
+    /** Removes the image's default ROOT application before TomEE starts (the image's entry point stays). */
+    private static final String[] TOMEE_COMMAND = {"/bin/sh", "-c", "rm -rf /usr/local/tomee/webapps/ROOT && exec catalina.sh run"};
+
 
     private ServerFixture() {
     }
 
 
-    /** The server under test: payara, wildfly or liberty. */
+    /** The server under test: payara, wildfly, liberty or tomee. */
     static String serverName() {
         return SERVER.name().toLowerCase(java.util.Locale.ROOT);
     }
@@ -68,7 +73,7 @@ final class ServerFixture {
         try {
             return Server.valueOf(name.isEmpty() ? "PAYARA" : name);
         } catch (IllegalArgumentException e) {
-            throw new IllegalStateException("Unknown -Dmcp.server '" + name.toLowerCase(java.util.Locale.ROOT) + "': use payara, wildfly or liberty");
+            throw new IllegalStateException("Unknown -Dmcp.server '" + name.toLowerCase(java.util.Locale.ROOT) + "': use payara, wildfly, liberty or tomee");
         }
     }
 
@@ -94,7 +99,7 @@ final class ServerFixture {
         }
     }
 
-    /** Creates (but does not start) a container with the example WAR deployed at the context root (the file is named ROOT.war, which all three servers map to "/"). */
+    /** Creates (but does not start) a container with the example WAR deployed at the context root (the file is named ROOT.war, which every server maps to "/"). */
     static GenericContainer<?> create(Map<String, String> environment, boolean reachHost) {
         return create(Path.of(System.getProperty("mcp.war", "../beanwire-example-server/target/mcp-example.war")), environment, reachHost);
     }
@@ -109,6 +114,10 @@ final class ServerFixture {
         if (SERVER == Server.LIBERTY) {
             // the stock server.xml enables no Jakarta EE features and serves no application
             container.withCopyFileToContainer(MountableFile.forClasspathResource("liberty/server.xml"), "/opt/ol/wlp/usr/servers/defaultServer/server.xml");
+        }
+        if (SERVER == Server.TOMEE) {
+            // the image ships Tomcat's welcome page as webapps/ROOT, which Tomcat serves instead of unpacking ROOT.war
+            container.withCommand(TOMEE_COMMAND);
         }
         if (reachHost) {
             container.withAccessToHost(true);

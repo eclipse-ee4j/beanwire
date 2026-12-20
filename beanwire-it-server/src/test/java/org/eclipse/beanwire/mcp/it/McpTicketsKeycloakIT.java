@@ -52,6 +52,9 @@ class McpTicketsKeycloakIT {
         // Liberty creates a container-managed EntityManagerFactory for @PersistenceUnit and, for that, wants a data source in server.xml
         // (java:comp/DefaultDataSource); it ignores the jakarta.persistence.jdbc.* properties of the example's resource-local unit
         Assumptions.assumeFalse(ServerFixture.serverName().equals("liberty"), "The tickets example needs a data source on Open Liberty (see README): skipping");
+        // TomEE gives a unit without jta-data-source / non-jta-data-source its default data source and makes it JTA, even though the
+        // unit says RESOURCE_LOCAL (openejb.force-unit-type), so the example's EntityTransaction calls fail at startup
+        Assumptions.assumeFalse(ServerFixture.serverName().equals("tomee"), "The tickets example's resource-local unit is turned into a JTA unit on TomEE (see README): skipping");
         keycloak = new KeycloakSupport();
         keycloak.start();
         server = ServerFixture.create(Path.of(System.getProperty("mcp.tickets.war", "../beanwire-example-server-tickets/target/mcp-example-tickets.war")), keycloak.serverEnvironment("mcp:tools,tickets:read,tickets:write", "mcp:tools"), false);

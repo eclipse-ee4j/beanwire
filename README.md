@@ -81,6 +81,7 @@ Compile with `-parameters` (`<maven.compiler.parameters>true</maven.compiler.par
 mvn clean verify                              # builds everything, runs the unit tests; the integration tests skip themselves without Docker
 scripts/release-check.sh                      # sources and Javadoc jars, as a release builds them
 scripts/it.sh --servers payara,wildfly,liberty    # server integration tests and the conformance suite (Docker)
+scripts/it.sh --servers tomee                 # experimental server integration tests (Docker)
 scripts/it-client.sh --server payara          # client integration tests against the example servers (Docker)
 mvn -Pinterop verify -pl beanwire-it-interop  # opt-in: interop with the official MCP Java SDK (Docker, after a mvn install)
 ```

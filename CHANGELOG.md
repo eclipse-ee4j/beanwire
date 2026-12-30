@@ -31,6 +31,7 @@ First release of Eclipse BeanWire. It starts from `jakarta-mcp-server` 1.1.0 and
 - **Continuous integration** is one GitHub Actions workflow for the whole repository (`.github/workflows/ci.yml`): unit tests on JDK 21 and 25, the release build, the server and client integration tests on Payara, WildFly and Open Liberty, and the conformance suite. The two earlier workflows and the client's bundle-only release workflow were not carried over.
 
 ### Added (since `jakarta-mcp-server` 1.1.0, never released under the old name)
+- **Experimental TomEE 11 server tests** run in a non-blocking CI job. Select TomEE locally with `scripts/it.sh --servers tomee` or `-Dmcp.server=tomee`. See [Supported servers](beanwire-mcp-server/README.md#supported-servers) for known failures.
 - **JSON-B annotations in results and record parameters:** `@JsonbProperty` renames a property (on a getter, a field or a record component), `@JsonbTransient` leaves a bean property out, and `@JsonbPropertyOrder` orders the properties of a bean. The schema follows. `@JsonbDateFormat` and `@JsonbNillable` are ignored. The annotations are found by name; JSON-B stays optional.
 - **CDI events for tool calls:** `ToolCalled` before and `ToolCompleted` after a tool runs, for `@Observes` and `@ObservesAsync`, with call id, tool, subject, duration, outcome (`SUCCESS`, `ERROR`, `INPUT_REQUIRED`, `TASK`, `CANCELLED`) and the exception class name; never arguments, results or messages. A failing observer is logged and does not stop the call.
 - **New:** `beanwire-bom`.

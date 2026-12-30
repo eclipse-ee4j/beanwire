@@ -20,7 +20,7 @@
     <artifactId>beanwire-it-server</artifactId>
     <packaging>jar</packaging>
     <name>BeanWire MCP Server (integration tests)</name>
-    <description>Deploys the example WAR into a Payara Micro, WildFly or Open Liberty container with Testcontainers and talks to it over HTTP. Skipped automatically when Docker is not available.</description>
+    <description>Deploys the example WAR into a Payara Micro, WildFly, Open Liberty or TomEE container with Testcontainers and talks to it over HTTP. Skipped automatically when Docker is not available.</description>
 
     <dependencies>
         <!-- Declared only so the reactor builds the WAR first; its classes are not needed on the test classpath. -->

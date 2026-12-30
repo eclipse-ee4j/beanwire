@@ -19,6 +19,7 @@ This document replaces the release checklists of the two projects BeanWire start
 ## A. Before the tag
 
 - [ ] Clean checkout of the commit to tag, on the default branch, CI green: unit tests (JDK 21 and 25), release build, integration tests on Payara, WildFly and Open Liberty, client integration tests, conformance suite.
+- [ ] Review the experimental TomEE server test report for new failures. The [known limitations](../beanwire-mcp-server/README.md#supported-servers) do not block a release.
 - [ ] The `Interop` workflow (MCP Java SDK interoperability, [docs/design/interop-mcp-java-sdk.md](design/interop-mcp-java-sdk.md)) passes when started by hand on the commit to tag, or `mvn -Pinterop verify -pl beanwire-it-interop` passes locally. Note the SDK version it ran with in the release notes.
 - [ ] `scripts/release-check.sh` passes locally (jar, sources and Javadoc for every published module; a Javadoc error fails it).
 - [ ] CHANGELOG: rename "unreleased" to the version and date; every entry is new since the previous release.

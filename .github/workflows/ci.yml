@@ -32,8 +32,8 @@ jobs:
       matrix:
         java: [21, 25]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -45,8 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     # The profile Maven Central needs, minus signing and upload: a Javadoc error fails here instead of at release time.
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -63,8 +63,8 @@ jobs:
       matrix:
         server: [payara, wildfly, liberty]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -91,8 +91,8 @@ jobs:
       matrix:
         server: [payara, wildfly, liberty]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -117,13 +117,13 @@ jobs:
     # The scenarios this server is known to fail are listed in beanwire-example-server-conformance/expected-failures.yml (none at the moment).
     # The Tasks extension is switched on for this job. Any other failure, and any listed scenario that starts to pass, fails the job.
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
           cache: maven
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Build the fixture WAR

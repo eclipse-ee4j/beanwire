@@ -7,7 +7,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Scenarios of the MCP conformance suite (2026-07-28) that this server is known to fail.
-# Used by the CI job and by: npx --yes @modelcontextprotocol/conformance@alpha server --url ... --requirements 2026-07-28 --expected-failures beanwire-example-server-conformance/expected-failures.yml
+# Used by the CI job and by: npx --yes @modelcontextprotocol/conformance@0.2.0 server --url ... --requirements 2026-07-28 --expected-failures beanwire-example-server-conformance/expected-failures.yml
 #
 # A scenario that fails and is listed here is fine. A scenario that fails and is NOT listed is a regression (exit 1).
 # A listed scenario that starts to pass makes the run fail too, so the entry gets removed.

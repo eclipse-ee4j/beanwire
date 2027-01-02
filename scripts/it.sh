@@ -24,7 +24,7 @@
 #                                                 without expected-failures.yml, so every tasks-* scenario shows its real result
 #   scripts/it.sh -- -Dmcp.image=payara/micro:7   everything after -- goes to Maven (for every server)
 #
-# The conformance suite (npx @modelcontextprotocol/conformance@alpha, needs Node 22+) runs against the beanwire-example-server-conformance WAR on the
+# The conformance suite (npx @modelcontextprotocol/conformance, version in CONFORMANCE_VERSION below, needs Node 22+) runs against the beanwire-example-server-conformance WAR on the
 # same server images, with beanwire-example-server-conformance/expected-failures.yml. A listed scenario that passes counts as a failure here too.
 #
 # Run it from a checkout of the version you want to test (git checkout v0.4.0); the script never changes your checkout.
@@ -41,6 +41,8 @@ cd "$ROOT" || exit 2
 # These mirror the defaults in beanwire-it-server/src/test/java/org/eclipse/beanwire/mcp/it/ServerFixture.java and KeycloakSupport.java.
 KEYCLOAK_IMAGE="quay.io/keycloak/keycloak:26.4"
 DEFAULT_API_VERSION="1.44"
+# The MCP conformance suite on npm, pinned so that a run is repeatable. Keep it equal to the version in .github/workflows/ci.yml.
+CONFORMANCE_VERSION="0.2.0"
 DOCKER_JAVA_PROPERTIES="${HOME}/.docker-java.properties"
 
 SERVERS="payara,wildfly,liberty"
@@ -348,7 +350,7 @@ conformance() {
         # A file without a single entry is not passed: the suite may not accept an empty list.
         grep -Eq '^[[:space:]]*-[[:space:]]' "$ROOT/beanwire-example-server-conformance/expected-failures.yml" && EXPECTED=(--expected-failures "$ROOT/beanwire-example-server-conformance/expected-failures.yml")
         [ "$CONFORMANCE_TASKS" -eq 1 ] && EXPECTED=()
-        npx --yes @modelcontextprotocol/conformance@alpha server --url "$url" --requirements 2026-07-28 ${EXPECTED[@]+"${EXPECTED[@]}"} -o "$LOGDIR/conformance-$server-results" 2>&1 | tee "$log" >&2
+        npx --yes "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" server --url "$url" --requirements 2026-07-28 ${EXPECTED[@]+"${EXPECTED[@]}"} -o "$LOGDIR/conformance-$server-results" 2>&1 | tee "$log" >&2
         status=${PIPESTATUS[0]}
         if [ "$CONFORMANCE_TASKS" -eq 1 ]; then
             # No expected-failures file: the exit code says nothing, so report what the suite itself counted.
